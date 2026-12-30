@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-categorize">Categorize</span>Categorize Step</h2>
+<a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+
+<p>Select an action below:</p>
+
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Information Type</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Classify a file as Public, Internal, or Confidential</p>
+            <a href="{{ url_for('categorize_infotype') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">File Scan</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Recursively scan files for classification keywords</p>
+            <a href="{{ url_for('categorize_scan') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">DoD Impact Level</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Map FIPS 199 C/I/A impact to a DoD IL (IL2-IL6)</p>
+            <a href="{{ url_for('categorize_dod_impact') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Log Monitoring</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Check syslog/logrotate status and configuration</p>
+            <a href="{{ url_for('categorize_log_monit') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Generate Example Data</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Create starter records for all Categorize step tools</p>
+            <a href="{{ url_for('categorize_generate') }}" class="btn btn-sm">Open</a>
+        </div>
+{% endblock %}

@@ -1,0 +1,8 @@
+UNCLASSIFIED — SAMPLE INCIDENT AFTER-ACTION REPORT
+
+On 2025-06-09 at 14:22 UTC, an automated alert flagged 37 failed SSH
+login attempts against web-prod-01 from external IP 203.0.113.99.
+The source IP was blocked at the perimeter firewall and the affected
+service account password was reset. No CUI was accessed.
+
+Lessons learned: tighten fail2ban thresholds, enable GeoIP blocking.

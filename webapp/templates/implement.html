@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-implement">Implement</span>Implement Step</h2>
+<a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+
+<p>Select an action below:</p>
+
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Control Implementation Status</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Track implementation status of NIST 800-53 controls</p>
+            <a href="{{ url_for('implement_control_status') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Evidence Collection</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Collect and organize evidence files for controls</p>
+            <a href="{{ url_for('implement_evidence') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Auto Evidence Collection</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Automatically gather system evidence for a control</p>
+            <a href="{{ url_for('implement_evidence_auto') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Control Hardening</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Preview or apply security hardening for a control</p>
+            <a href="{{ url_for('implement_harden') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Implementation Validator</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Validate that a control is implemented correctly</p>
+            <a href="{{ url_for('implement_validate') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Generate Example Data</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Create starter records for all Implement step tools</p>
+            <a href="{{ url_for('implement_generate') }}" class="btn btn-sm">Open</a>
+        </div>
+{% endblock %}

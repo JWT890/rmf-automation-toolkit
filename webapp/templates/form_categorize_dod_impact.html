@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-categorize">Categorize</span>DoD Impact Level</h2>
+<a href="{{ url_for('categorize') }}" class="btn btn-secondary btn-sm">Back to Categorize</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label>Confidentiality Impact</label>
+            <select name="confidentiality">
+                <option value="Low">Low</option>
+                <option value="Moderate" selected>Moderate</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Integrity Impact</label>
+            <select name="integrity">
+                <option value="Low">Low</option>
+                <option value="Moderate" selected>Moderate</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Availability Impact</label>
+            <select name="availability">
+                <option value="Low">Low</option>
+                <option value="Moderate" selected>Moderate</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+    </div>
+    <p style="font-size:0.82rem;">DoD Impact Level = highest of C/I/A (Low→IL2, Moderate→IL4, High→IL5). IL6 is classified-only and never inferred.</p>
+    <button type="submit" class="btn btn-success">Assess Impact Level</button>
+</form>
+{% endblock %}

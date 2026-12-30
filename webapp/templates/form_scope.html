@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-prepare">Prepare</span>System Scope</h2>
+<a href="{{ url_for('prepare') }}" class="btn btn-secondary btn-sm">Back to Prepare</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-group">
+        <label>System Description</label>
+        <textarea name="description" required placeholder="Describe the system..."></textarea>
+    </div>
+    <div class="form-group">
+        <label>Authorization Boundary</label>
+        <textarea name="boundary" required placeholder="Network segments, IP ranges..."></textarea>
+    </div>
+    <div class="form-group">
+        <label>Key Components</label>
+        <textarea name="components" required placeholder="Web servers, databases, etc."></textarea>
+    </div>
+    <div class="form-group">
+        <label>Environment of Operation</label>
+        <textarea name="environment" required placeholder="Production, staging, etc."></textarea>
+    </div>
+    <div class="form-group">
+        <label><input type="checkbox" name="dod"> DoD Risk Management Framework</label>
+    </div>
+    <div class="form-group">
+        <label>DoD Impact Level (only if DoD RMF)</label>
+        <select name="dod_il">
+            <option value="IL2">IL2 (Low)</option>
+            <option value="IL4" selected>IL4 (Moderate)</option>
+            <option value="IL5">IL5 (High)</option>
+            <option value="IL6">IL6 (Classified)</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">Record Scope</button>
+</form>
+{% endblock %}

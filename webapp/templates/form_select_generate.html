@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-select">Select</span>Generate Select Step Documents</h2>
+<a href="{{ url_for('select') }}" class="btn btn-secondary btn-sm">Back to Select</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-server-prod">
+    </div>
+    <button type="submit" class="btn btn-success">Generate Select Documents</button>
+</form>
+
+<p>Generates:</p>
+<ul>
+    <li>control_baseline.txt</li>
+    <li>continuous_monitoring.txt</li>
+</ul>
+{% endblock %}

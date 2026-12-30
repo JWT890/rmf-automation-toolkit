@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-generate">Generate</span>Security Operations Plan (SOP)</h2>
+<a href="{{ url_for('generate') }}" class="btn btn-secondary btn-sm">Back to Generate</a>
+
+<form method="POST">
+    <div class="form-row">
+        <div class="form-group"><label>SOP Owner</label><input type="text" name="owner" </div>
+        <div class="form-group"><label>Version</label><input type="text" name="version" value="1.0"></div>
+        <div class="form-group"><label>Output Filename</label><input type="text" name="out_file" value="SOP_Plan.txt"></div>
+    </div>
+
+    <div class="form-group"><label>Document Title</label><input type="text" name="title"></div>
+    <div class="form-group"><label>Overview and Purpose</label><input type="text" name="overview"></div>
+    <div class="form-group"><label>Purpose of SOP</label><input type="text" name="purpose"></div>
+    <div class="form-group"><label>Scope and Boundaries</label><input type="text" name="scope"></div>
+
+    <div class="form-group"><label>Pre-requisites</label><input type="text" name="prereqs"></div>
+    <div class="form-group"><label>Tools and Resources</label><input type="text" name="tools"></div>
+    <div class="form-group"><label>Resource Access</label><input type="text" name="access"></div>
+
+    <div class="form-group"><label>Procedure Steps</label><input type="text" name="procedures"></div>
+    <div class="form-group"><label>Roles and Responsibilities</label><input type="text" name="roles"></div>
+    <div class="form-group"><label>Expected Outcomes</label><input type="text" name="outcomes"></div>
+
+    <div class="form-group"><label>Validation Process</label><input type="text" name="validation"></div>
+    <div class="form-group"><label>Approval Process</label><input type="text" name="approval"></div>
+    <div class="form-group"><label>Review Frequency</label><input type="text" name="review_freq"></div>
+    <div class="form-group"><label>Approval Authority</label><input type="text" name="approval_auth"></div>
+    <div class="form-group"><label>Approval Date</label><input type="text" name="approval_date"></div>
+    <div class="form-group"><label>Next Review Date</label><input type="text" name="next_review"></div>
+    <div class="form-group"><label>SOP Status</label><input type="text" name="sop_status"></div>
+    <div class="form-group"><label>SOP Version</label><input type="text" name="sop_version"></div>
+    <div class="form-group"><label>SOP Owner</label><input type="text" name="sop_owner"></div>
+
+    <div class="form-group"><label>Verification Process</label><input type="text" name="verification"></div>
+    <div class="form-group"><label>Verification Frequency</label><input type="text" name="v_freq"></div>
+    <div class="form-group"><label>Verification Authority</label><input type="text" name="v_auth"></div>
+    <div class="form-group"><label>Verification Date</label><input type="text" name="v_date"></div>
+
+    <div class="form-group"><label>Change Management Process</label><input type="text" name="cm_proc"></div>
+    <div class="form-group"><label>CM Frequency</label><input type="text" name="cm_freq"></div>
+    <div class="form-group"><label>CM Authority</label><input type="text" name="cm_auth"></div>
+    <div class="form-group"><label>CM Date</label><input type="text" name="cm_date"></div>
+    <div class="form-group"><label>CM Status</label><input type="text" name="cm_status"></div>
+    <div class="form-group"><label>CM Version</label><input type="text" name="cm_ver"></div>
+    <div class="form-group"><label>CM Owner</label><input type="text" name="cm_owner"></div>
+    <div class="form-group"><label>CM Notes</label><input type="text" name="cm_notes"></div>
+
+    <div class="form-group"><label>Revision History Details</label><input type="text" name="rev_details"></div>
+    <div class="form-group"><label>Revision Dates</label><input type="text" name="rev_dates"></div>
+    <div class="form-group"><label>Revision Notes</label><input type="text" name="rev_notes"></div>
+
+    <div class="form-group"><label>Team Members</label><input type="text" name="team"></div>
+    <div class="form-group"><label>Team Roles</label><input type="text" name="team_roles"></div>
+
+    <div class="form-group"><label>References</label><input type="text" name="refs"></div>
+    <div class="form-group"><label>Related Documents</label><input type="text" name="rel_docs"></div>
+    <div class="form-group"><label>Links</label><input type="text" name="links"></div>
+
+    <div class="form-group"><label>Appendices</label><input type="text" name="appendices"></div>
+    <div class="form-group"><label>Additional Notes</label><input type="text" name="add_notes"></div>
+
+    <div class="form-group"><label>Handover Process</label><input type="text" name="handover_proc"></div>
+    <div class="form-group"><label>Handover Frequency</label><input type="text" name="handover_freq"></div>
+    <div class="form-group"><label>Handover Authority</label><input type="text" name="handover_auth"></div>
+    <div class="form-group"><label>Handover Date</label><input type="text" name="handover_date"></div>
+    <div class="form-group"><label>Handover Status</label><input type="text" name="handover_status"></div>
+    <div class="form-group"><label>Handover Version</label><input type="text" name="handover_ver"></div>
+    <div class="form-group"><label>Handover Owner</label><input type="text" name="handover_owner"></div>
+    <div class="form-group"><label>Handover Notes</label><input type="text" name="handover_notes"></div>
+
+    <div class="form-group"><label>Definitions</label><input type="text" name="definitions"></div>
+    <div class="form-group"><label>Acronyms</label><input type="text" name="acronyms"></div>
+    <div class="form-group"><label>Abbreviations</label><input type="text" name="abbreviations"></div>
+    <div class="form-group"><label>Glossary</label><input type="text" name="glossary"></div>
+
+    <div class="form-group"><label>Stakeholders</label><input type="text" name="stakeholders"></div>
+    <div class="form-group"><label>Stakeholder Roles</label><input type="text" name="stakeholder_roles"></div>
+    <div class="form-group"><label>Responsibilities</label><input type="text" name="responsibilities"></div>
+    <div class="form-group"><label>Contact Information</label><input type="text" name="contact"></div>
+
+    <button type="submit" class="btn btn-success">Generate SOP</button>
+</form>
+{% endblock %}

@@ -1,0 +1,31 @@
+DEPARTMENT OF DEFENSE — SAMPLE POLICY DOCUMENT
+Classification: UNCLASSIFIED // FOUO
+
+1. PURPOSE
+This document provides an example Information System Security Policy (ISSP)
+for use with the Sentinel RMF toolkit. It contains no real operational data.
+
+2. SCOPE
+This policy applies to the sample web application "web-app-prod" and all
+personnel with access to the system.
+
+3. ACCESS CONTROL
+3.1 Users must authenticate with CAC/PIV or MFA before accessing CUI data.
+3.2 Privileged access requires two-person integrity (TPI) approval.
+3.3 Sessions time out after 15 minutes of inactivity.
+
+4. DATA HANDLING
+4.1 Controlled Unclassified Information (CUI) must be encrypted at rest
+    using AES-256 and in transit using TLS 1.2 or higher.
+4.2 No CUI may be stored on removable media without written approval.
+
+5. INCIDENT RESPONSE
+Suspected security incidents must be reported to the SOC within 1 hour.
+
+6. CONFIGURATION MANAGEMENT
+Baseline configurations are maintained under configuration control and
+reviewed quarterly for drift.
+
+7. AUDITING
+All authentication events, privileged commands, and data access are logged
+and retained for 90 days minimum.

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-prepare">Prepare</span>Generate Prepare Step Documents</h2>
+<a href="{{ url_for('prepare') }}" class="btn btn-secondary btn-sm">Back to Prepare</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-server-prod">
+    </div>
+    <button type="submit" class="btn btn-success">Generate Prepare Documents</button>
+</form>
+
+<p>Generates:</p>
+<ul>
+    <li>scope.txt</li>
+    <li>risk_score.txt</li>
+    <li>risk_man_strategy.txt</li>
+    <li>risk_assess_plan.txt</li>
+</ul>
+{% endblock %}

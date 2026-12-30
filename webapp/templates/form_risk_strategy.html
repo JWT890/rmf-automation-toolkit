@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-prepare">Prepare</span>Risk Management Strategy</h2>
+<a href="{{ url_for('prepare') }}" class="btn btn-secondary btn-sm">Back to Prepare</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-group">
+        <label>Risk Tolerance (Low/Moderate/High)</label>
+        <select name="tolerance" required>
+            <option value="Moderate">Moderate</option>
+            <option value="Low">Low</option>
+            <option value="High">High</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Risk Acceptance Criteria</label>
+        <textarea name="acceptance" required placeholder="e.g. Accept risk below Medium tolerance"></textarea>
+    </div>
+    <div class="form-group">
+        <label>Risk Communication Plan</label>
+        <textarea name="communication" required placeholder="e.g. Weekly risk review meetings"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Record Risk Strategy</button>
+</form>
+{% endblock %}

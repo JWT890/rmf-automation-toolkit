@@ -1,0 +1,18 @@
+NIST 800-53 Batch Assessment Findings — SAMPLE
+System: web-app-prod
+Generated: sample data for demonstration
+
+Controls Assessed: AC-6,AU-2,CM-6,SC-7,SI-2
+
+AC-6 | FAIL | Privileged accounts not reviewed in last 90 days
+AU-2 | FAIL | Audit records missing for service account svc_backup
+CM-6 | FAIL | 2 password policies not configured in login.defs
+SC-7 | PASS | Boundary protection rules enforced at firewall
+SI-2 | FAIL | 14 security patches pending on web servers
+
+Summary:
+--------
+PASS:  1
+FAIL:  4
+WARN:  0
+Total: 5

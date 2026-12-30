@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-assess">Assess</span>NIST 800-53 Compliance Check</h2>
+<a href="{{ url_for('assess') }}" class="btn btn-secondary btn-sm">Back to Assess</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>Apply Changes</label>
+        <div style="margin-top: 0.5rem;">
+            <input type="checkbox" name="apply" id="apply"> <label for="apply" style="font-weight: normal;">Run in apply mode (requires root - will make system changes)</label>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 0.5rem;">By default, the check runs in read-only mode and only reports findings.</p>
+    </div>
+    <button type="submit" class="btn btn-success">Run Compliance Check</button>
+</form>
+{% endblock %}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel RMF Operations — Login</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(ellipse at top, #1a2332 0%, #0d1117 60%);
+            color: #e6edf3; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .login-card {
+            background: linear-gradient(160deg, #1c2330, #18202c);
+            border: 1px solid #2d3748; border-left: 3px solid #9db35a;
+            border-radius: 6px; padding: 2rem; width: 100%; max-width: 380px;
+        }
+        h1 { font-size: 1.2rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.25rem; }
+        h1::before { content: '⬢ '; color: #b8d05c; }
+        p.sub { color: #8b949e; font-size: 0.85rem; margin-bottom: 1.25rem; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; }
+        input {
+            width: 100%; padding: 0.6rem; background: #0f141b;
+            border: 1px solid #2d3748; border-radius: 4px; color: #e6edf3;
+            font-size: 0.9rem; margin-bottom: 1rem;
+        }
+        input:focus { outline: none; border-color: #b8d05c; box-shadow: 0 0 0 2px rgba(157,179,90,0.2); }
+        button {
+            width: 100%; padding: 0.6rem; background: linear-gradient(180deg, #3d4f2a, #2c3a1e);
+            color: #e8f0d8; border: 1px solid #9db35a; border-radius: 4px;
+            font-weight: 600; cursor: pointer;
+        }
+        button:hover { background: linear-gradient(180deg, #4a6034, #37481f); }
+        .alert { padding: 0.7rem; border-radius: 4px; margin-bottom: 1rem; font-size: 0.85rem; border-left: 3px solid #e5534b; background: rgba(229,83,75,0.12); color: #f0a49e; }
+        .hint { margin-top: 1rem; font-size: 0.75rem; color: #556; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h1>Sentinel RMF Operations</h1>
+        <p class="sub">Risk Management Framework // Authorized access only</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        <form method="POST">
+            <label for="key">Access Key</label>
+            <input type="password" id="key" name="key" required autofocus>
+            <button type="submit">Authenticate</button>
+        </form>
+        <p class="hint">Open the URL printed at server startup — it contains your key. Set <code>RMF_DASHBOARD_TOKEN</code> for a fixed key.</p>
+    </div>
+</body>
+</html>

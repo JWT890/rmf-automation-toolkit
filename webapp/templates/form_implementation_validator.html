@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-implement">Implement</span>Implementation Validation</h2>
+<a href="{{ url_for('implement') }}" class="btn btn-secondary btn-sm">Back to Implement</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-group">
+        <label>Control ID</label>
+        <input type="text" name="control_id" required placeholder="AC-6, AC-17, AU-2, CM-6, SI-2">
+    </div>
+    <div class="form-group">
+        <label class="checkbox-label">
+            <input type="checkbox" name="fix"> Attempt automatic remediation of failures
+        </label>
+    </div>
+    <button type="submit" class="btn btn-success">Validate Implementation</button>
+</form>
+{% endblock %}

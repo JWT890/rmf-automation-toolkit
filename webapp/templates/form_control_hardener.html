@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-implement">Implement</span>Control Hardening</h2>
+<a href="{{ url_for('implement') }}" class="btn btn-secondary btn-sm">Back to Implement</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-group">
+        <label>Control ID</label>
+        <input type="text" name="control_id" required placeholder="AC-6, CM-6, SC-7, SI-2">
+        <small style="color: var(--text-dim);">Supported: AC-2, AC-6, AC-17, AU-2, AU-6, CM-6, CM-7, IA-2, IA-5, SC-7, SC-13, SI-2, SI-3, SI-4</small>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" name="apply"> Apply changes (requires root)
+            </label>
+        </div>
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" name="dry_run"> Dry run (preview only)
+            </label>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Harden Control</button>
+</form>
+{% endblock %}

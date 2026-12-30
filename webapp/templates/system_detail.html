@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>System: {{ system_name }}</h2>
+{% if last_activity %}<p style="color:var(--text-dim); font-size:0.85rem; margin-top:-0.5rem;">Last activity: {{ last_activity }}</p>{% endif %}
+<a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+<a href="{{ url_for('upload') }}" class="btn btn-sm" style="margin-left:0.5rem;">Upload Files</a>
+<form method="POST" action="{{ url_for('export_system', system_name=system_name) }}" style="display:inline; margin-left:0.5rem;">
+    <button type="submit" class="btn btn-sm">Export Package</button>
+</form>
+
+{% if progress %}
+<div class="card" style="margin: 1rem 0;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+        <h3 style="margin:0;">RMF Progress — {{ progress.pct }}%</h3>
+        <span style="color:var(--text-dim); font-size:0.85rem;">{{ progress.done }}/{{ progress.total }} checklist items</span>
+    </div>
+    <div style="background:var(--bg); border:1px solid var(--border); border-radius:4px; height:10px; overflow:hidden;">
+        <div style="width:{{ progress.pct }}%; height:100%; background:linear-gradient(90deg, var(--olive), var(--olive-bright)); transition:width 0.4s ease;"></div>
+    </div>
+    <div class="grid" style="margin-top:0.75rem;">
+        {% for step in progress.steps %}
+        <div style="font-size:0.85rem;">
+            <span class="step-badge {{ step.badge }}">{{ step.name }}</span>
+            <span style="color:var(--text-dim);">{{ step.done }}/{{ step.total }}</span>
+            <div style="margin-top:0.3rem; color:var(--text-dim);">
+                {% for item in step.checks %}
+                <div>{{ '✓' if item.done else '·' }} {{ item.label }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if documents %}
+<h3>Documents ({{ documents|length }})</h3>
+<input type="text" id="doc-filter" placeholder="Filter documents..." style="max-width:300px; margin-bottom:0.75rem;">
+<table id="doc-table">
+    <thead>
+        <tr>
+            <th>Document</th>
+            <th>Size</th>
+            <th>Modified</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doc in documents %}
+        <tr>
+            <td>{{ doc.name }}</td>
+            <td>{{ doc.size }} bytes</td>
+            <td>{{ doc.modified }}</td>
+            <td>
+                <a href="{{ url_for('view_document', system_name=system_name, doc_name=doc.name) }}" class="btn btn-sm btn-secondary">View</a>
+                <form method="POST" action="{{ url_for('delete_document', system_name=system_name, doc_name=doc.name) }}" style="display:inline;" onsubmit="return confirm('Delete this document?')">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<script>
+document.getElementById('doc-filter').addEventListener('input', function () {
+    var q = this.value.toLowerCase();
+    document.querySelectorAll('#doc-table tbody tr').forEach(function (tr) {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+});
+</script>
+{% else %}
+<div class="empty-state">
+    <h3>No documents yet</h3>
+    <p>Generate documents for this system using the RMF steps above.</p>
+</div>
+{% endif %}
+
+{% if uploads %}
+<h3>Uploaded Files ({{ uploads|length }})</h3>
+<input type="text" id="up-filter" placeholder="Filter uploads..." style="max-width:300px; margin-bottom:0.75rem;">
+<table id="up-table">
+    <thead>
+        <tr>
+            <th>File</th>
+            <th>Size</th>
+            <th>Uploaded</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for up in uploads %}
+        <tr>
+            <td>{{ up.name }}</td>
+            <td>{{ up.size }} bytes</td>
+            <td>{{ up.modified }}</td>
+            <td>
+                <a href="{{ url_for('download_upload', system_name=system_name, filename=up.name) }}" class="btn btn-sm btn-secondary">Download</a>
+                <form method="POST" action="{{ url_for('delete_upload', system_name=system_name, filename=up.name) }}" style="display:inline;" onsubmit="return confirm('Delete this upload?')">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<script>
+document.getElementById('up-filter').addEventListener('input', function () {
+    var q = this.value.toLowerCase();
+    document.querySelectorAll('#up-table tbody tr').forEach(function (tr) {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+});
+</script>
+{% endif %}
+
+{% if audit_lines %}
+<h3>Audit Log</h3>
+<div class="card"><pre style="max-height:300px; overflow:auto; margin:0; font-size:0.78rem;">{% for line in audit_lines %}{{ line }}
+{% endfor %}</pre></div>
+{% endif %}
+{% endblock %}

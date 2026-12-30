@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Script Result</h2>
+<p>
+    <span class="badge">{{ result.script }}</span>
+    {{ result.label }} — {{ result.when }}
+    {% if result.ok %}<span class="badge" style="border-color:#4caf6d; color:#9ed6a5;">SUCCESS</span>
+    {% else %}<span class="badge" style="border-color:#e5534b; color:#f0a49e;">FAILED</span>{% endif %}
+</p>
+<p><a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm">Dashboard</a></p>
+
+{% if result.error %}
+<h3 style="color: var(--danger);">Error output</h3>
+<pre>{{ result.error }}</pre>
+{% endif %}
+
+<h3>Output</h3>
+<pre>{{ result.output or '(no output)' }}</pre>
+{% endblock %}

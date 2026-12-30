@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-monitor">Monitor</span>Automated Log Monitoring</h2>
+<a href="{{ url_for('monitor') }}" class="btn btn-secondary btn-sm">Back to Monitor</a>
+
+<form method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label>Log File — upload or enter a path</label>
+            <input type="file" name="upload_log">
+            <input type="text" name="log_file" value="/var/log/auth.log" placeholder="or path, e.g. webapp/samples/sample_auth.log" style="margin-top:0.4rem;">
+        </div>
+        <div class="form-group">
+            <label>Time Window (hours)</label>
+            <input type="number" name="hours" value="24" min="1">
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Search Pattern (optional)</label>
+        <input type="text" name="pattern" placeholder="e.g. Failed password, authentication failure">
+        <small style="color: var(--text-dim);">Leave empty to check default patterns</small>
+    </div>
+    <div class="form-group">
+        <label class="checkbox-label">
+            <input type="checkbox" name="alert"> Generate alert if anomalies found
+        </label>
+    </div>
+    <button type="submit" class="btn btn-success">Analyze Logs</button>
+</form>
+{% endblock %}

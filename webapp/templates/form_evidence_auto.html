@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-implement">Implement</span>Auto Evidence Collection</h2>
+<a href="{{ url_for('implement') }}" class="btn btn-secondary btn-sm">Back to Implement</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-group">
+        <label>Control ID</label>
+        <input type="text" name="control_id" required placeholder="AC-6">
+    </div>
+    <div class="form-group">
+        <label>Evidence Type</label>
+        <select name="evidence_type">
+            <option value="config">Configuration (services, packages, kernel params, network)</option>
+            <option value="log">Logs (auth, system, audit, failed logins)</option>
+            <option value="scan">Scan (open ports, listening services, processes)</option>
+            <option value="policy">Policy (password policy, PAM, SSH, sudoers)</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">Collect Evidence</button>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+# Sample baseline SSH daemon configuration (known-good)
+Port 22
+Protocol 2
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+MaxSessions 4
+ClientAliveInterval 300
+ClientAliveCountMax 2
+AllowUsers jsmith deploy auditor
+X11Forwarding no
+PermitEmptyPasswords no
+UsePAM yes
+Subsystem sftp /usr/lib/openssh/sftp-server

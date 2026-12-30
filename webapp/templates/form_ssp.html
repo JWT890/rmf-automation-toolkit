@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-generate">Generate</span>System Security Plan (SSP)</h2>
+<a href="{{ url_for('generate') }}" class="btn btn-secondary btn-sm">Back to Generate</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>Output Filename</label>
+        <input type="text" name="out_file" value="System_Security_Plan.txt">
+    </div>
+
+    <h3>1. Introduction</h3>
+    <div class="form-row">
+        <div class="form-group"><label>System Overview</label><input type="text" name="system_overview"></div>
+        <div class="form-group"><label>Purpose of SSP</label><input type="text" name="sspurpose"></div>
+    </div>
+    <div class="form-group"><label>Scope and Boundaries</label><input type="text" name="scope_boundaries"></div>
+
+    <h3>2. System Overview</h3>
+    <div class="form-row">
+        <div class="form-group"><label>Architecture Description</label><input type="text" name="architecture"></div>
+        <div class="form-group"><label>Components</label><input type="text" name="components"></div>
+    </div>
+    <div class="form-group"><label>Connectivity and Interdependencies</label><input type="text" name="connectivity"></div>
+
+    <h3>3. System Categorization</h3>
+    <div class="form-group"><label>Classification</label><input type="text" name="categorization"></div>
+
+    <h3>4. Security Controls</h3>
+    <div class="form-row">
+        <div class="form-group"><label>Access Controls</label><input type="text" name="access_controls"></div>
+        <div class="form-group"><label>Identification &amp; Auth</label><input type="text" name="identification_auth"></div>
+    </div>
+    <div class="form-row">
+        <div class="form-group"><label>Auditing &amp; Monitoring</label><input type="text" name="auditing"></div>
+        <div class="form-group"><label>Incident Response</label><input type="text" name="incident_response"></div>
+    </div>
+    <div class="form-row">
+        <div class="form-group"><label>Physical Security</label><input type="text" name="physical_security"></div>
+        <div class="form-group"><label>Configuration Management</label><input type="text" name="config_management"></div>
+    </div>
+    <div class="form-row">
+        <div class="form-group"><label>Encryption</label><input type="text" name="encryption"></div>
+        <div class="form-group"><label>Network Security</label><input type="text" name="network_security"></div>
+    </div>
+
+    <h3>5. Security Policies</h3>
+    <div class="form-row">
+        <div class="form-group"><label>Acceptable Use Policy</label><input type="text" name="acceptable_use"></div>
+        <div class="form-group"><label>Password Policy</label><input type="text" name="password_policy"></div>
+    </div>
+    <div class="form-row">
+        <div class="form-group"><label>Incident Response Plan</label><input type="text" name="incident_response_plan"></div>
+        <div class="form-group"><label>Data Handling &amp; Classification</label><input type="text" name="data_handling"></div>
+    </div>
+
+    <h3>6. Risk Management</h3>
+    <div class="form-row">
+        <div class="form-group"><label>Risk Assessment Methodology</label><input type="text" name="risk_methodology"></div>
+    </div>
+    <div class="form-group"><label>Identified Risks and Mitigations</label><input type="text" name="risks_mitigations"></div>
+    <div class="form-group"><label>Contingency Planning</label><input type="text" name="contingency"></div>
+
+    <h3>7. Continuous Monitoring</h3>
+    <div class="form-group"><label>Monitoring Procedures</label><input type="text" name="monitoring_procedures"></div>
+    <div class="form-group"><label>Assessments and Audits</label><input type="text" name="assessments_audits"></div>
+
+    <h3>8. Training and Awareness</h3>
+    <div class="form-group"><label>Training Programs</label><input type="text" name="training_programs"></div>
+    <div class="form-group"><label>Awareness Campaigns</label><input type="text" name="awareness_campaigns"></div>
+
+    <h3>9. Documentation and Records</h3>
+    <div class="form-group"><label>Documentation Maintenance</label><input type="text" name="doc_maintenance"></div>
+    <div class="form-group"><label>Record-Keeping</label><input type="text" name="record_keeping"></div>
+
+    <h3>10. Appendices</h3>
+    <div class="form-group"><label>Supporting Documents</label><input type="text" name="supporting_docs"></div>
+
+    <button type="submit" class="btn btn-success">Generate SSP</button>
+</form>
+{% endblock %}

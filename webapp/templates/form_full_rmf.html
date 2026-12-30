@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-generate">Generate</span>Full RMF Document</h2>
+<a href="{{ url_for('generate') }}" class="btn btn-secondary btn-sm">Back to Generate Docs</a>
+
+<form method="POST'>
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. myapp">
+    </div>
+    <div class="form-group">
+        <label>Output Directory</label>
+        <input type="text" name="output_dir" value=".">
+    </div>
+    <button type="submit" class="btn btn-success">Generate Full RMF Document</button>
+</form>
+
+<p><strong>This generates a complete RMF documentation package</strong></p>
+<p>Combining all step outputs under systems/{system}/rmf_package/full_rmf_documentation.txt</p>
+<a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+{% endblock %}

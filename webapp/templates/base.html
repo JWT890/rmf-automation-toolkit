@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel RMF Operations</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #0d1117;
+            --bg-glow: #1a2332;
+            --bg-panel: #161b22;
+            --bg-card: #1c2330;
+            --bg-card-2: var(--bg-card-2);
+            --border: #2d3748;
+            --text: #e6edf3;
+            --text-dim: #8b949e;
+            --olive: #9db35a;
+            --olive-bright: #b8d05c;
+            --amber: #e8b23a;
+            --steel: #5b8db8;
+            --danger: #e5534b;
+            --header-1: #0f1b2d;
+            --header-2: #1b2a1f;
+            --header-3: #243018;
+            --nav-bg: var(--nav-bg);
+            --input-bg: var(--input-bg);
+            --th-bg: var(--th-bg);
+            --pre-bg: var(--pre-bg);
+            --pre-fg: #b8d05c;
+            --table-hover: var(--table-hover);
+            --btn-text: var(--btn-text);
+            --btn-bg-1: var(--btn-bg-1);
+            --btn-bg-2: var(--btn-bg-2);
+            --btn-sec-bg: var(--btn-sec-bg);
+            --btn-sec-fg: var(--btn-sec-fg);
+            --btn-sec-hover: var(--btn-sec-hover);
+            --focus-ring: var(--focus-ring);
+            --stripe: rgba(157,179,90,0.015);
+        }
+        [data-theme="light"] {
+            --bg: #f4f6f0;
+            --bg-glow: #e8ecdf;
+            --bg-panel: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-2: #f7f9f4;
+            --border: #d4d9c8;
+            --text: #1f2937;
+            --text-dim: #6b7280;
+            --olive: #6b8f3c;
+            --olive-bright: #4e7027;
+            --amber: #b8860b;
+            --steel: #3b6ea5;
+            --danger: #c0392b;
+            --header-1: #1e3a5f;
+            --header-2: #2e4a2f;
+            --header-3: #3a5a3a;
+            --nav-bg: #eef1e6;
+            --input-bg: #ffffff;
+            --th-bg: #eef1e6;
+            --pre-bg: #1e2430;
+            --pre-fg: #b8d05c;
+            --table-hover: rgba(107,143,60,0.06);
+            --btn-text: #ffffff;
+            --btn-bg-1: #5a7a3a;
+            --btn-bg-2: #48622e;
+            --btn-sec-bg: #e2e8f0;
+            --btn-sec-fg: #334155;
+            --btn-sec-hover: #cbd5e1;
+            --focus-ring: rgba(107,143,60,0.25);
+            --stripe: rgba(107,143,60,0.03);
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(ellipse at top, var(--bg-glow) 0%, var(--bg) 60%),
+                repeating-linear-gradient(45deg, transparent, transparent 40px, var(--stripe) 40px, var(--stripe) 41px);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        header {
+            background: linear-gradient(135deg, var(--header-1) 0%, var(--header-2) 55%, var(--header-3) 100%);
+            border-bottom: 2px solid var(--olive);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--olive-bright), var(--amber), var(--olive-bright), transparent);
+        }
+        header h1 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        header h1::before {
+            content: '⬢';
+            color: var(--olive-bright);
+            font-size: 1.2rem;
+        }
+        header a { color: var(--olive-bright); text-decoration: none; margin-left: auto; font-size: 0.85rem; letter-spacing: 0.05em; }
+        header a:hover { color: var(--amber); }
+        nav {
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0.6rem 2rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 3px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+        }
+        nav a:hover { color: var(--olive-bright); border-color: var(--olive); background: rgba(157,179,90,0.08); }
+        nav a.active { color: #0d1117; background: var(--olive-bright); border-color: var(--olive-bright); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem; }
+        h2 { color: var(--olive-bright); letter-spacing: 0.04em; margin-bottom: 0.75rem; }
+        h3 { color: var(--steel); }
+        p { color: var(--text-dim); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+        .card {
+            background: linear-gradient(160deg, var(--bg-card), var(--bg-card-2));
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--olive);
+            border-radius: 6px;
+            padding: 1.25rem;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45), 0 0 0 1px rgba(157,179,90,0.25);
+            border-left-color: var(--amber);
+        }
+        .card h3, .card h4 { color: var(--text); margin-bottom: 0.5rem; font-size: 1.05rem; }
+        .card p { color: var(--text-dim); font-size: 0.88rem; margin-bottom: 0.9rem; }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(180deg, var(--btn-bg-1), var(--btn-bg-2));
+            color: var(--btn-text);
+            padding: 0.55rem 1.1rem;
+            border: 1px solid var(--olive);
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn:hover { background: linear-gradient(180deg, var(--btn-bg-1), var(--btn-bg-2)); color: #fff; box-shadow: 0 0 12px rgba(157,179,90,0.35); }
+        .btn-secondary { background: var(--btn-sec-bg); border-color: var(--steel); color: var(--btn-sec-fg); }
+        .btn-secondary:hover { background: var(--btn-sec-hover); }
+        .btn-success { background: linear-gradient(180deg, #2e5d34, #1f4225); border-color: #4caf6d; color: #d9f2e0; }
+        .btn-sm { padding: 0.35rem 0.8rem; font-size: 0.78rem; }
+        .btn-danger { background: linear-gradient(180deg, #5d2f2c, #3f201e); border-color: var(--danger); color: #f0c4c1; }
+        .btn-danger:hover { background: linear-gradient(180deg, #743a36, #4d2724); color: #fff; }
+        .form-group input[type="file"] { padding: 0.45rem; font-size: 0.85rem; }
+        .form-group input[type="file"]::file-selector-button {
+            background: var(--btn-sec-bg); color: var(--text); border: 1px solid var(--steel);
+            border-radius: 3px; padding: 0.3rem 0.7rem; margin-right: 0.6rem; cursor: pointer;
+        }
+        .dz {
+            border: 2px dashed var(--border); border-radius: 6px;
+            padding: 0.9rem; text-align: center; color: var(--text-dim);
+            cursor: pointer; font-size: 0.85rem; margin-bottom: 0.4rem;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .dz.dz-active { border-color: var(--olive-bright); background: var(--focus-ring); }
+        .dz .dz-label { pointer-events: none; }
+        form { display: grid; gap: 1rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+        .form-group label { font-weight: 600; font-size: 0.85rem; color: var(--text); letter-spacing: 0.02em; }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 0.6rem;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--olive-bright);
+            box-shadow: 0 0 0 2px var(--focus-ring);
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .alert {
+            padding: 0.9rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-size: 0.88rem;
+            border-left: 3px solid;
+        }
+        .alert-success { background: rgba(46,125,50,0.12); color: #9ed6a5; border-color: #4caf6d; }
+        .alert-error { background: rgba(229,83,75,0.12); color: #f0a49e; border-color: var(--danger); }
+        .alert-warning { background: rgba(232,178,58,0.12); color: #f0cd7a; border-color: var(--amber); }
+        .alert-info { background: rgba(91,141,184,0.12); color: #a8cdec; border-color: var(--steel); }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.7rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: var(--th-bg); color: var(--olive-bright); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+        tr:hover { background: var(--table-hover); }
+        pre {
+            background: var(--pre-bg);
+            color: var(--pre-fg);
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.82rem;
+            border: 1px solid var(--border);
+            font-family: 'Cascadia Code', 'Consolas', monospace;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            background: rgba(157,179,90,0.15);
+            color: var(--olive-bright);
+            border: 1px solid rgba(157,179,90,0.4);
+        }
+        .step-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 3px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-right: 0.5rem;
+            border: 1px solid;
+        }
+        .step-prepare { background: rgba(91,141,184,0.15); color: #a8cdec; border-color: var(--steel); }
+        .step-categorize { background: rgba(76,175,109,0.15); color: #9ed6a5; border-color: #4caf6d; }
+        .step-select { background: rgba(232,178,58,0.15); color: #f0cd7a; border-color: var(--amber); }
+        .step-authorize { background: rgba(171,71,188,0.15); color: #d7a9e0; border-color: #ab47bc; }
+        .step-assess { background: rgba(229,83,75,0.15); color: #f0a49e; border-color: var(--danger); }
+        .step-generate { background: rgba(38,166,154,0.15); color: #80cbc4; border-color: #26a69a; }
+        .step-implement { background: rgba(255,167,38,0.15); color: #ffcc80; border-color: #ffa726; }
+        .step-monitor { background: rgba(141,110,199,0.15); color: #c5b3e6; border-color: #8d6ec7; }
+        .system-list { list-style: none; }
+        .system-list li {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .system-list li:last-child { border-bottom: none; }
+        .system-list li:hover { background: rgba(157,179,90,0.04); }
+        .empty-state { text-align: center; padding: 3rem; color: var(--text-dim); }
+        .empty-state h3 { color: #556; margin-bottom: 0.5rem; }
+        .status-dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--olive-bright);
+            box-shadow: 0 0 6px var(--olive-bright);
+            margin-right: 6px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sentinel RMF <span style="color: var(--amber); font-weight: 400;">//</span> Risk Management Framework Operations</h1>
+        <button id="theme-toggle" class="btn btn-secondary btn-sm" style="margin-left:auto;" title="Toggle light/dark theme">Theme</button>
+        <a href="{{ url_for('logout_all') }}" style="margin-left:0.75rem;" title="Sign out everywhere">Revoke All</a>
+        <a href="{{ url_for('logout') }}" style="margin-left:0.5rem;">Logout</a>
+    </header>
+    <nav>
+        <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}class="active"{% endif %}>Dashboard</a>
+        <a href="{{ url_for('prepare') }}" {% if request.endpoint and request.endpoint.startswith('prepare') %}class="active"{% endif %}>Prepare</a>
+        <a href="{{ url_for('categorize') }}" {% if request.endpoint and request.endpoint.startswith('categorize') %}class="active"{% endif %}>Categorize</a>
+        <a href="{{ url_for('select') }}" {% if request.endpoint and request.endpoint.startswith('select') %}class="active"{% endif %}>Select</a>
+        <a href="{{ url_for('implement') }}" {% if request.endpoint and request.endpoint.startswith('implement') %}class="active"{% endif %}>Implement</a>
+        <a href="{{ url_for('assess') }}" {% if request.endpoint and request.endpoint.startswith('assess') %}class="active"{% endif %}>Assess</a>
+        <a href="{{ url_for('authorize') }}" {% if request.endpoint and request.endpoint.startswith('authorize') %}class="active"{% endif %}>Authorize</a>
+        <a href="{{ url_for('monitor') }}" {% if request.endpoint and request.endpoint.startswith('monitor') %}class="active"{% endif %}>Monitor</a>
+        <a href="{{ url_for('generate') }}" {% if request.endpoint and request.endpoint.startswith('generate') %}class="active"{% endif %}>Generate Docs</a>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if last_result %}
+        <div class="alert alert-info" style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Last run: <strong>{{ last_result.label }}</strong> ({{ last_result.script }}, {{ last_result.when }}) —
+                <a href="{{ url_for('result_page') }}" style="color:var(--steel);">view output</a></span>
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+    <script>
+    // Drag-and-drop: upgrade every file input (except ones with data-manual-dz)
+    // into a dropzone.
+    document.querySelectorAll('input[type="file"]:not([data-manual-dz])').forEach(function (input) {
+        var wrap = document.createElement('div');
+        wrap.className = 'dz';
+        var label = document.createElement('span');
+        label.className = 'dz-label';
+        label.textContent = 'Drop files here or click to browse';
+        wrap.appendChild(label);
+        input.parentNode.insertBefore(wrap, input);
+        input.style.display = 'none';
+        var showNames = function () {
+            label.textContent = input.files.length
+                ? input.files.length + ' file(s): ' + Array.from(input.files).map(function (f) { return f.name; }).join(', ')
+                : 'Drop files here or click to browse';
+        };
+        wrap.addEventListener('click', function () { input.click(); });
+        wrap.addEventListener('dragover', function (e) { e.preventDefault(); wrap.classList.add('dz-active'); });
+        wrap.addEventListener('dragleave', function () { wrap.classList.remove('dz-active'); });
+        wrap.addEventListener('drop', function (e) {
+            e.preventDefault();
+            wrap.classList.remove('dz-active');
+            if (e.dataTransfer.files.length) { input.files = e.dataTransfer.files; showNames(); }
+        });
+        input.addEventListener('change', showNames);
+    });
+    </script>
+    <script>
+    // Theme toggle (persisted in localStorage).
+    (function () {
+        var saved = localStorage.getItem('rmf-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+        var btn = document.getElementById('theme-toggle');
+        if (btn) btn.onclick = function () {
+            var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', cur);
+            localStorage.setItem('rmf-theme', cur);
+            btn.textContent = cur === 'light' ? 'Dark' : 'Light';
+        };
+        if (btn) btn.textContent = saved === 'light' ? 'Dark' : 'Light';
+    })();
+    </script>
+    <script>
+    // "Sample Data" button: fetch sample values for this page and fill the form.
+    (function () {
+        var key = location.pathname.replace(/^\/+|\/+$/g, '');
+        if (!key) return;
+        fetch('/api/sample/' + key).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+            if (!data || !Object.keys(data).length) return;
+            var form = document.querySelector('form');
+            if (!form) return;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn btn-secondary';
+            btn.style.marginTop = '1rem';
+            btn.textContent = 'Sample Data';
+            btn.onclick = function () {
+                Object.keys(data).forEach(function (name) {
+                    form.querySelectorAll('[name="' + name + '"]').forEach(function (el) {
+                        if (el.type === 'checkbox' || el.type === 'radio') {
+                            el.checked = !!data[name];
+                        } else if (el.tagName === 'SELECT') {
+                            var v = String(data[name]);
+                            for (var i = 0; i < el.options.length; i++) {
+                                if (el.options[i].value === v) { el.value = v; break; }
+                            }
+                        } else if (el.type !== 'file') {
+                            el.value = data[name];
+                        }
+                    });
+                });
+                btn.textContent = 'Sample data loaded';
+            };
+            var submit = form.querySelector('button[type="submit"], input[type="submit"]');
+            if (submit && submit.parentNode) {
+                submit.parentNode.insertBefore(btn, submit);
+            } else {
+                form.appendChild(btn);
+            }
+        }).catch(function () {});
+    })();
+    </script>
+</body>
+</html>

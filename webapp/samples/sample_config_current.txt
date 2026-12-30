@@ -1,0 +1,15 @@
+# Sample current SSH daemon configuration (drifted)
+Port 22
+Protocol 2
+PermitRootLogin yes
+PasswordAuthentication yes
+PubkeyAuthentication yes
+MaxAuthTries 6
+MaxSessions 10
+ClientAliveInterval 0
+ClientAliveCountMax 0
+AllowUsers jsmith deploy auditor contractor01
+X11Forwarding yes
+PermitEmptyPasswords no
+UsePAM yes
+Subsystem sftp /usr/lib/openssh/sftp-server

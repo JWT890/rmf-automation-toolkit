@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-categorize">Categorize</span>Information Type Classification</h2>
+<a href="{{ url_for('categorize') }}" class="btn btn-secondary btn-sm">Back to Categorize</a>
+
+<form method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-group">
+        <label>File to Classify — upload or enter a path</label>
+        <input type="file" name="upload_file">
+        <input type="text" name="file_path" placeholder="or path on this machine, e.g. webapp/samples/sample_document.txt" style="margin-top:0.4rem;">
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label>Information Type</label>
+            <select name="info_type" required>
+                <option value="Public">Public</option>
+                <option value="Internal">Internal</option>
+                <option value="Confidential">Confidential</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Sensitivity Level</label>
+            <select name="sensitivity" required>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Classify File</button>
+</form>
+{% endblock %}

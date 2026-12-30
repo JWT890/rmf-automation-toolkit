@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem;">
+    <span class="status-dot"></span>
+    <span style="color:var(--olive-bright); font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase;">Systems Operational</span>
+    <span style="color:var(--text-dim); font-size:0.8rem;">// {{ systems|length }} system{{ 's' if systems|length != 1 }} under management</span>
+</div>
+<h2>Dashboard Overview</h2>
+<p>Manage your NIST / DoD RMF systems and generate compliance documentation through a web interface.</p>
+
+<div class="card" style="margin-bottom:1.25rem; border-left-color: var(--amber);">
+    <h3 style="color: var(--amber);">RMF Authorization Pipeline</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; font-size:0.8rem;">
+        <span class="step-badge step-prepare">1 Prepare</span><span style="color:var(--text-dim);">→</span>
+        <span class="step-badge step-categorize">2 Categorize</span><span style="color:var(--text-dim);">→</span>
+        <span class="step-badge step-select">3 Select</span><span style="color:var(--text-dim);">→</span>
+        <span class="step-badge step-implement">4 Implement</span><span style="color:var(--text-dim);">→</span>
+        <span class="step-badge step-assess">5 Assess</span><span style="color:var(--text-dim);">→</span>
+        <span class="step-badge step-authorize">6 Authorize</span><span style="color:var(--text-dim);">→</span>
+        <span class="step-badge step-monitor">7 Monitor</span>
+    </div>
+    <p style="margin-top:0.6rem;">Work each step in order — every action writes records under <code>systems/&lt;name&gt;/</code> for audit readiness.</p>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3><span class="step-badge step-prepare">Prepare</span>Risk Preparation</h3>
+        <p>Define system scope, calculate risk scores, record risk management strategy, and create assessment plans.</p>
+        <a href="{{ url_for('prepare') }}" class="btn">Enter Prepare</a>
+    </div>
+    <div class="card">
+        <h3><span class="step-badge step-categorize">Categorize</span>Information Categorization</h3>
+        <p>Classify information types, compute DoD Impact Levels, scan files for keywords, and check logging.</p>
+        <a href="{{ url_for('categorize') }}" class="btn">Enter Categorize</a>
+    </div>
+    <div class="card">
+        <h3><span class="step-badge step-select">Select</span>Control Selection</h3>
+        <p>Generate control baselines (NIST/DoD) and create continuous monitoring strategies.</p>
+        <a href="{{ url_for('select') }}" class="btn">Enter Select</a>
+    </div>
+    <div class="card">
+        <h3><span class="step-badge step-implement">Implement</span>Control Implementation</h3>
+        <p>Track control status, collect evidence, harden configurations, and validate implementation.</p>
+        <a href="{{ url_for('implement') }}" class="btn">Enter Implement</a>
+    </div>
+    <div class="card">
+        <h3><span class="step-badge step-assess">Assess</span>Compliance Assessment</h3>
+        <p>Run NIST 800-53 checks, batch assessments, generate SARs, and map findings to POA&amp;M.</p>
+        <a href="{{ url_for('assess') }}" class="btn">Enter Assess</a>
+    </div>
+    <div class="card">
+        <h3><span class="step-badge step-authorize">Authorize</span>Authorization</h3>
+        <p>Create authorization packages (NIST or DoD RMF) and manage Plan of Action &amp; Milestones.</p>
+        <a href="{{ url_for('authorize') }}" class="btn">Enter Authorize</a>
+    </div>
+    <div class="card">
+        <h3><span class="step-badge step-monitor">Monitor</span>Continuous Monitoring</h3>
+        <p>Ongoing checks, log anomaly detection, config drift, access reviews, alerts, and scheduling.</p>
+        <a href="{{ url_for('monitor') }}" class="btn">Enter Monitor</a>
+    </div>
+    <div class="card">
+        <h3><span class="step-badge step-generate">Generate</span>Document Generation</h3>
+        <p>Produce System Security Plans (SSP), Security Operations Plans (SOP), Assessment Plans (SAP), and full RMF packages.</p>
+        <a href="{{ url_for('generate') }}" class="btn">Enter Generate</a>
+    </div>
+    <div class="card">
+        <h3>Upload Documents</h3>
+        <p>Upload policies, evidence, logs, configs, and findings files to any system for use across the RMF tools.</p>
+        <a href="{{ url_for('upload') }}" class="btn">Upload Files</a>
+    </div>
+    <div class="card" style="border-left-color: var(--amber);">
+        <h3 style="color: var(--amber);">Demo System</h3>
+        <p>Seed a fully populated sample system with scope, DoD IL, baseline, controls, evidence, POA&amp;M, and an authorization package.</p>
+        <form method="POST" action="{{ url_for('demo_seed') }}">
+            <input type="hidden" name="system" value="demo-system">
+            <button type="submit" class="btn">Seed Demo System</button>
+        </form>
+    </div>
+</div>
+
+{% if systems %}
+<h2>Managed Systems</h2>
+<div class="grid">
+    {% for system in systems %}
+    <div class="card">
+        <h3>{{ system.name }}</h3>
+        <p>
+            <span class="badge">{{ system.doc_count }} document{{ 's' if system.doc_count != 1 }}</span>
+            {% if system.stale_days is not none and system.stale_days > 30 %}
+            <span class="badge" style="background:rgba(207,102,89,0.18); color:var(--danger); border:1px solid var(--danger);">STALE {{ system.stale_days }}d</span>
+            {% endif %}
+        </p>
+        {% if system.last_activity %}<p style="font-size:0.78rem;">Last activity: {{ system.last_activity }}</p>{% endif %}
+        <a href="{{ url_for('system_detail', system_name=system.name) }}" class="btn btn-sm">View Documents</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <h3>No systems yet</h3>
+    <p>Start by creating a system under <strong>Prepare → System Scope</strong>.</p>
+</div>
+{% endif %}
+{% endblock %}

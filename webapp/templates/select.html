@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-select">Select</span>Select Step</h2>
+<a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+
+<p>Select an action below:</p>
+
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Control Baseline</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Generate NIST/ISO/CIS control baseline document</p>
+            <a href="{{ url_for('select_baseline') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Continuous Monitoring</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Create a continuous monitoring strategy</p>
+            <a href="{{ url_for('select_contin_monit') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Generate Example Data</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Create starter records for all Select step tools</p>
+            <a href="{{ url_for('select_generate') }}" class="btn btn-sm">Open</a>
+        </div>
+{% endblock %}

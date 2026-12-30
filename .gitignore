@@ -1,0 +1,8 @@
+systems/
+*.tmp.*
+
+# RMF export archives
+exports/
+webapp/app.log
+__pycache__/
+webapp/.venv/

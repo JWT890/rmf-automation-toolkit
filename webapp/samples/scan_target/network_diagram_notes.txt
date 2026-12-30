@@ -1,0 +1,8 @@
+CONFIDENTIAL — SAMPLE NETWORK TOPOLOGY DOCUMENT
+
+This sample file contains keywords used by the automated type scanner:
+CUI, CONFIDENTIAL, SECRET, personnel records, network diagrams.
+
+Network segment: DMZ 10.1.0.0/24
+Internal segment: 10.2.0.0/16
+Database VLAN: 10.3.0.0/24 (restricted)

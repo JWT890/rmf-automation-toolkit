@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Document: {{ doc_name }}</h2>
+<p><strong>System:</strong> {{ system_name }}</p>
+<a href="{{ url_for('system_detail', system_name=system_name) }}" class="btn btn-secondary btn-sm">Back to System</a>
+<a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm">Dashboard</a>
+
+<h3>Content</h3>
+<pre>{{ content }}</pre>
+{% endblock %}

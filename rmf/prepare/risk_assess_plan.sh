@@ -1,23 +1,35 @@
 #!/bin/bash
+# Prepare: record the plan for how this system will be assessed.
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/lib/common.sh"
 
-# prints the name of the application
-echo "Risk Assessment Planning Tool"
+usage="Usage: risk_assess_plan.sh [--system NAME]
+Writes systems/<name>/risk_assessment_plan.txt (replaces the previous record)."
 
-# asks and reads the user input for scope, objectives, methodology, and resources
-read -p "Enter assessment scope: " assessment_scope
-read -p "Enter assessment objectives: " assessment_objectives
-read -p "Enter assessment methodology: " assessment_methodology
-read -p "Enter required resources: " assessment_resources
+rmf_parse_system_args "$usage" "$@"
+rmf_prepare_system
 
-# creates a txt file for the Risk Assessment Plan from the inputs
-# displays the inputs for each one
-cat <<EOL > "Risk_Assessment_Plan.txt"
+scope_file="$RMF_SYSTEM_DIR/scope.txt"
+default_scope=""
+if [[ -f $scope_file ]]; then
+  default_scope=$(rmf_read_field "$scope_file" "Authorization Boundary" || true)
+fi
+
+objectives=$(rmf_prompt_required "Assessment objectives")
+if [[ -n $default_scope ]]; then
+  assessment_scope=$(rmf_prompt_required "Assessment scope" "$default_scope")
+else
+  assessment_scope=$(rmf_prompt_required "Assessment scope")
+fi
+methodology=$(rmf_prompt_required "Assessment methodology")
+resources=$(rmf_prompt_required "Required resources")
+
+rmf_atomic_write "$RMF_SYSTEM_DIR/risk_assessment_plan.txt" <<EOF
+System Name: $RMF_SYSTEM
 Assessment Scope: $assessment_scope
-Assessment Objectives: $assessment_objectives
-Assessment Methodology: $assessment_methodology
-Required Resources: $assessment_resources
+Assessment Objectives: $objectives
+Assessment Methodology: $methodology
+Required Resources: $resources
+Recorded: $(rmf_today)
+EOF
 
-EOL
-
-# prints the plan has been created in the Risk Assessment Plan
-echo "Risk assessment plan created: Risk_Assessment_Plan.txt"
+printf -- 'Risk assessment plan written to %s\n' "$RMF_SYSTEM_DIR/risk_assessment_plan.txt"

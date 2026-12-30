@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-implement">Implement</span>Control Implementation Status</h2>
+<a href="{{ url_for('implement') }}" class="btn btn-secondary btn-sm">Back to Implement</a>
+
+<form method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-group">
+        <label>Control ID (e.g. AC-6)</label>
+        <input type="text" name="control_id" required placeholder="AC-6">
+    </div>
+    <div class="form-group">
+        <label>Implementation Status</label>
+        <select name="status" required>
+            <option value="planned">Planned</option>
+            <option value="in-progress">In Progress</option>
+            <option value="implemented">Implemented</option>
+            <option value="not-applicable">Not Applicable</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Evidence — upload a file or enter a path (optional)</label>
+        <input type="file" name="upload_evidence">
+        <input type="text" name="evidence_path" placeholder="or path on this machine" style="margin-top:0.4rem;">
+    </div>
+    <div class="form-group">
+        <label>Notes (optional)</label>
+        <input type="text" name="notes" placeholder="Implementation notes...">
+    </div>
+    <button type="submit" class="btn btn-success">Update Control Status</button>
+</form>
+{% endblock %}

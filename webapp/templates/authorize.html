@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-authorize">Authorize</span>Authorize Step</h2>
+<a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+
+<p>Select an action below:</p>
+
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Authorization Package</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Record authorization decision and create package</p>
+            <a href="{{ url_for('authorize_package') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">POA&M</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Manage Plan of Action and Milestones entries</p>
+            <a href="{{ url_for('authorize_poam') }}" class="btn btn-sm">Open</a>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+            <h4 style="color: var(--olive-bright); margin-bottom: 0.5rem;">Generate Example Data</h4>
+            <p style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.75rem;">Create starter records for all Authorize step tools</p>
+            <a href="{{ url_for('authorize_generate') }}" class="btn btn-sm">Open</a>
+        </div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-authorize">Authorize</span>Generate Authorize Step Documents</h2>
+<a href="{{ url_for('authorize') }}" class="btn btn-secondary btn-sm">Back to Authorize</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-server-prod">
+    </div>
+    <button type="submit" class="btn btn-success">Generate Authorize Documents</button>
+</form>
+
+<p>Generates:</p>
+<ul>
+    <li>authorization_package.txt</li>
+    <li>poam.txt</li>
+</ul>
+{% endblock %}

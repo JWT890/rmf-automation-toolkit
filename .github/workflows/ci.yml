@@ -1,0 +1,58 @@
+name: Bash-RMF CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Run shellcheck on all scripts
+        run: |
+          find . -type f -name '*.sh' -not -path './.git/*' -print0 |
+            xargs -0 -I{} shellcheck -s bash -e SC2086 -e SC2155 {}
+
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bash syntax check on all scripts
+        run: |
+          for f in $(find . -type f -name '*.sh' -not -path './.git/*'); do
+            bash -n "$f" || { echo "SYNTAX ERROR in $f"; exit 1; }
+          done
+          echo "All scripts pass syntax check"
+
+  integration-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run smoke test
+        run: |
+          export RMF_ROOT="$PWD"
+          source lib/common.sh
+          rmf_prepare_system "test-system"
+          test -d "systems/test-system"
+          test -d "systems/test-system/evidence"
+          echo "Smoke test passed"
+      - name: Run integration test suite
+        run: bash tests/run_tests.sh
+
+  webapp-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install dependencies
+        run: pip install flask pytest
+      - name: Run webapp tests
+        run: python -m pytest tests/test_webapp.py -v

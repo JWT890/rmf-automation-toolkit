@@ -1,76 +1,126 @@
 #!/bin/bash
+# System Security Plan (SSP) Generator.
 
-# gets user input
-function get_user_input() {
-	read -p "$1: " user_input
-	echo "$user_input"
-}
-# function that creates the System Security Plan
-function create_ssp_template() {
-	echo "System Security Plan (SSP)"
-	echo "--------------------------"
+set -euo pipefail
 
-	# Introduction
-	echo -e "\n1. Introduction"
-	echo " - Overview of the system: $(get_user_input 'Enter system overview: ')" >> System_Security_Plan.txt
-	echo " - Purpose of the SSP: $(get_user_input 'Enter purpose of the document: ')" >> System_Security_Plan.txt
-	echo " - Scope and Boundaries: $(get_user_input 'Enter scope and boundaries: ')" >> System_Security_Plan.txt
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/common.sh"
 
-	# System Overview
-	echo -e "\n2. System Overview"
-	echo " - Description of the System Architecture: $(get_user_input 'System Architecture Description: ')" >> System_Security_Plan.txt
-	echo " - Identification of componenets: $(get_user_input 'Enter hardware, software, and network components: ')" >> System_Security_Plan.txt
-	echo " - Connectivity and interdependencies: $(get_user_input 'Enter connectivities and interdependicies: ')" >> System_Security_Plan.txt
+usage="Usage: ssp_generator.sh [--out FILE] [--dod] [--format pdf|docx|odt]
+  Generates a System Security Plan document following NIST SP 800-18 structure.
+  --dod marks the plan for the DoD RMF and prompts for a DoD Impact Level.
+  --format converts the .txt output via pandoc (if installed)."
 
-	# System Categorization
-	echo -e "\n3. Ssystem Categorization"
-	echo " - Classification of the system: $(get_user_input 'Enter system categorization: ')" >> System_Security_Plan.txt
+out_file="System_Security_Plan.txt"
+dod=0
+format=txt
 
-	# Security Controls
-	echo -e "\n4. Security Controls"
-	echo " - Access Controls: $(get_user_input 'Enter access controls: ')"
-	echo " - Identification and authentication: $(get_user_input 'Enter identification and authentication controls: ')" >> System_Security_Plan.txt
-	echo " - Auditing and Monitoring: $(get_user_input 'Enter audit and monitoring controls: ')" >> System_Security_Plan.txt
-	echo " - Incidence Response: $(get_user_input 'Enter incident response procedures: ')" >> System_Security_Plan.txt
-	echo " - Physical Security: $(get_user_input 'Enter physical security measures: ')" >> System_Security_Plan.txt
-	echo " - Configuration Management: $(get_user_input 'Enter configuration management processes: ')" >> System_Security_Plan.txt
-	echo " - Encryption: $(get_user_input 'Enter encryption usage: ')" >> System_Security_Plan.txt
-	echo " - Network Security: $(get_user_input 'Enter network security controls: ')" >> System_Security_Plan.txt
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --help|-h)
+      printf -- '%s\n' "$usage"
+      exit 0
+      ;;
+    --out)
+      [[ $# -ge 2 ]] || rmf_die "--out requires a file path"
+      out_file=$2
+      shift 2
+      ;;
+    --out=*)
+      out_file=${1#*=}
+      shift
+      ;;
+    --dod)
+      dod=1
+      shift
+      ;;
+    --format)
+      [[ $# -ge 2 ]] || rmf_die "--format requires a value (pdf, docx, odt, ...)"
+      format=$2
+      shift 2
+      ;;
+    --format=*)
+      format=${1#*=}
+      shift
+      ;;
+    *)
+      rmf_die "unknown argument: $1 (try --help)"
+      ;;
+  esac
+done
 
-	# Security Policies and Procedures
-	echo -e "\n5. Security Policies and Procedures"
-	echo " - Acceptable User Policy: $(get_user_input 'Enter acceptable user policy: ')" >> System_Security_Plan.txt
-	echo " - Password Policy: $(get_user_input 'Enter password policy: ')" >> System_Security_Plan.txt
-	echo " - Incident Response Plan: $(get_user_input 'Enter incident response plan: ')" >> System_Security_Plan.txt
-	echo " - Data Handling and Classification: $(get_input_input 'Enter data handling and classification guidelines: ')" >> System_Security_Plan.txt
+rmf_info "Generating System Security Plan"
 
-	# Risk Management
-	echo -e "\n6. Risk Management"
-	echo " - Risk assessment methodology: $(get_user_input 'Enter risk assessment methodology: ')" >> System_Security_Plan.txt
-	echo " - Identified risks and mitigations: $(get_user_input 'Enter identified risks and mitigations: ')" >> System_Security_Plan.txt
-	echo " - Contingency planning: $(get_user_input 'Enter contintency planning details: ')" >> System_Security_Plan.txt
-
-	# Continious Monitoring
-	echo -e "\n7. Continous Monitoring"
-	echo " - Procedures for ongoing security monitoring: $(get_user_input 'Enter monitoring procedures: ')"
-	echo " - Regular security assessments and audits: $(get_user_input 'Enter assessment and audit details: ')" >> System_Security_Plan.txt
-
-	# Security Training and Awareness
-	echo -e "\n8. Security Training and Awareness"
-	echo " - Training programs: $(get_user_input 'Enter training program details: ')" >> System_Security_Plan.txt
-	echo " - Awareness campaigns: $(get_user_input 'ENter awareness campaing details: ')" >> System_Security_Plan.txt
-
-	# Documentation and records
-	echo -e "\n9. Documentation and records"
-	echo " - Maintenance of security-related documentation: $(get_user_input 'Enter documentation maintenance details: ')" >> System_Security_Plan.txt
-	echo " - Record-keeping for security incidents and audits: $(get_user_input 'Enter record-keeping details: ')" >> System_Security_Plan.txt
-
-	# Appendices
-	echo -e "n/10. Appendices"
-	echo " - Supporting documents: $(get_user_input 'Enter supporting documents details: ')" >> System_Security_Plan.txt
-
-	echo -e "\nSSP Template Generation Complete" 
+prompt_section() {
+  local label=$1
+  local answer
+  read -r -p "$label: " answer || rmf_die "no input provided for $label"
+  printf -- '%s\n' "$answer"
 }
 
-# runs the create_ssp_template function
-create_ssp_template
+{
+  printf -- 'System Security Plan (SSP)\n'
+  printf -- '==========================\n\n'
+  if (( dod == 1 )); then
+    printf -- 'RMF Framework: DoD Risk Management Framework\n'
+    printf -- 'DoD Impact Level: %s\n\n' "$(rmf_prompt_il 'DoD Impact Level')"
+  else
+    printf -- 'RMF Framework: NIST RMF (NIST SP 800-37)\n\n'
+  fi
+
+  printf -- '1. Introduction\n'
+  printf -- ' - Overview of the system: %s\n' "$(prompt_section 'Enter system overview')"
+  printf -- ' - Purpose of the SSP: %s\n' "$(prompt_section 'Enter purpose of the document')"
+  printf -- ' - Scope and Boundaries: %s\n' "$(prompt_section 'Enter scope and boundaries')"
+
+  printf -- '\n2. System Overview\n'
+  printf -- ' - Description of the System Architecture: %s\n' "$(prompt_section 'System Architecture Description')"
+  printf -- ' - Identification of components: %s\n' "$(prompt_section 'Enter hardware, software, and network components')"
+  printf -- ' - Connectivity and interdependencies: %s\n' "$(prompt_section 'Enter connectivities and interdependencies')"
+
+  printf -- '\n3. System Categorization\n'
+  printf -- ' - Classification of the system: %s\n' "$(prompt_section 'Enter system categorization')"
+
+  printf -- '\n4. Security Controls\n'
+  printf -- ' - Access Controls: %s\n' "$(prompt_section 'Enter access controls')"
+  printf -- ' - Identification and authentication: %s\n' "$(prompt_section 'Enter identification and authentication controls')"
+  printf -- ' - Auditing and Monitoring: %s\n' "$(prompt_section 'Enter audit and monitoring controls')"
+  printf -- ' - Incident Response: %s\n' "$(prompt_section 'Enter incident response procedures')"
+  printf -- ' - Physical Security: %s\n' "$(prompt_section 'Enter physical security measures')"
+  printf -- ' - Configuration Management: %s\n' "$(prompt_section 'Enter configuration management processes')"
+  printf -- ' - Encryption: %s\n' "$(prompt_section 'Enter encryption usage')"
+  printf -- ' - Network Security: %s\n' "$(prompt_section 'Enter network security controls')"
+
+  printf -- '\n5. Security Policies and Procedures\n'
+  printf -- ' - Acceptable User Policy: %s\n' "$(prompt_section 'Enter acceptable user policy')"
+  printf -- ' - Password Policy: %s\n' "$(prompt_section 'Enter password policy')"
+  printf -- ' - Incident Response Plan: %s\n' "$(prompt_section 'Enter incident response plan')"
+  printf -- ' - Data Handling and Classification: %s\n' "$(prompt_section 'Enter data handling and classification guidelines')"
+
+  printf -- '\n6. Risk Management\n'
+  printf -- ' - Risk assessment methodology: %s\n' "$(prompt_section 'Enter risk assessment methodology')"
+  printf -- ' - Identified risks and mitigations: %s\n' "$(prompt_section 'Enter identified risks and mitigations')"
+  printf -- ' - Contingency planning: %s\n' "$(prompt_section 'Enter contingency planning details')"
+
+  printf -- '\n7. Continuous Monitoring\n'
+  printf -- ' - Procedures for ongoing security monitoring: %s\n' "$(prompt_section 'Enter monitoring procedures')"
+  printf -- ' - Regular security assessments and audits: %s\n' "$(prompt_section 'Enter assessment and audit details')"
+
+  printf -- '\n8. Security Training and Awareness\n'
+  printf -- ' - Training programs: %s\n' "$(prompt_section 'Enter training program details')"
+  printf -- ' - Awareness campaigns: %s\n' "$(prompt_section 'Enter awareness campaign details')"
+
+  printf -- '\n9. Documentation and Records\n'
+  printf -- ' - Maintenance of security-related documentation: %s\n' "$(prompt_section 'Enter documentation maintenance details')"
+  printf -- ' - Record-keeping for security incidents and audits: %s\n' "$(prompt_section 'Enter record-keeping details')"
+
+  printf -- '\n10. Appendices\n'
+  printf -- ' - Supporting documents: %s\n' "$(prompt_section 'Enter supporting documents details')"
+
+  printf -- '\nSSP Template Generation Complete\n'
+  printf -- 'Generated: %s\n' "$(rmf_today)"
+  printf -- 'Generated by: %s\n' "$(rmf_user)"
+
+} > "$out_file"
+
+rmf_info "System Security Plan generated: $out_file"
+rmf_convert_format "$out_file" "$format"

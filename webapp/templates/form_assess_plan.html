@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-prepare">Prepare</span>Assessment Plan</h2>
+<a href="{{ url_for('prepare') }}" class="btn btn-secondary btn-sm">Back to Prepare</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-group">
+        <label>Assessment Objectives</label>
+        <textarea name="objectives" required placeholder="e.g. Validate all controls are implemented"></textarea>
+    </div>
+    <div class="form-group">
+        <label>Assessment Scope</label>
+        <textarea name="scope" required placeholder="e.g. Review scope and boundary"></textarea>
+    </div>
+    <div class="form-group">
+        <label>Assessment Methodology</label>
+        <textarea name="methodology" required placeholder="e.g. NIST 800-53 control assessment"></textarea>
+    </div>
+    <div class="form-group">
+        <label>Required Resources</label>
+        <textarea name="resources" required placeholder="e.g. Security team, auditors, system owners"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Record Assessment Plan</button>
+</form>
+{% endblock %}

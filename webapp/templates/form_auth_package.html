@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-authorize">Authorize</span>Authorization Package</h2>
+<a href="{{ url_for('authorize') }}" class="btn btn-secondary btn-sm">Back to Authorize</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-group">
+        <label>Authorizing Official Name</label>
+        <input type="text" name="ao_name" required placeholder="Jane Admin">
+    </div>
+    <div class="form-group">
+        <label>Authorization Decision</label>
+        <select name="decision" required>
+            <option value="Authorize">Authorize</option>
+            <option value="Conditionally Authorize">Conditionally Authorize</option>
+            <option value="Deny">Deny</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Authorization Date (YYYY-MM-DD)</label>
+        <input type="date" name="auth_date" required>
+    </div>
+    <div class="form-group">
+        <label>Conditions (if any)</label>
+        <input type="text" name="conditions" placeholder="None">
+    </div>
+    <div class="form-group">
+        <label>Next Review Date (YYYY-MM-DD)</label>
+        <input type="date" name="next_review">
+    </div>
+    <div class="form-group">
+        <label><input type="checkbox" name="dod"> DoD Risk Management Framework</label>
+    </div>
+    <div class="form-group">
+        <label>DoD Impact Level (only if DoD RMF)</label>
+        <select name="dod_il">
+            <option value="IL2">IL2 (Low)</option>
+            <option value="IL4" selected>IL4 (Moderate)</option>
+            <option value="IL5">IL5 (High)</option>
+            <option value="IL6">IL6 (Classified)</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">Create Authorization Package</button>
+</form>
+{% endblock %}

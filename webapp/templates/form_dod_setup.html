@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-prepare">Prepare</span>DoD RMF Setup</h2>
+<a href="{{ url_for('prepare') }}" class="btn btn-secondary btn-sm">Back to Prepare</a>
+
+<div class="card" style="max-width: 640px;">
+    <p>One-click DoD onboarding. This runs three steps in sequence:</p>
+    <ol style="color:var(--text-dim); font-size:0.9rem; margin:0.5rem 0 1rem 1.25rem;">
+        <li><strong>System Scope</strong> — records the authorization boundary (DoD RMF)</li>
+        <li><strong>DoD Impact Level</strong> — assesses C/I/A impact and maps to IL2/IL4/IL5</li>
+        <li><strong>Control Baseline</strong> — generates the Moderate baseline with DoD overlay notes</li>
+    </ol>
+    <form method="POST">
+        <div class="form-group">
+            <label>System Name</label>
+            <input type="text" name="system" required placeholder="e.g. web-app-prod">
+        </div>
+        <div class="form-group">
+            <label>DoD Impact Level</label>
+            <select name="dod_il">
+                <option value="IL2">IL2 (Low)</option>
+                <option value="IL4" selected>IL4 (Moderate)</option>
+                <option value="IL5">IL5 (High)</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Run DoD Setup</button>
+    </form>
+</div>
+{% endblock %}

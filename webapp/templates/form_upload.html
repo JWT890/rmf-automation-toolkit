@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Upload Documents</h2>
+<a href="{{ url_for('index') }}" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+
+<div class="card" style="max-width: 640px;">
+    <p>Upload files (policies, evidence, logs, configs, findings) to a system's <code>uploads/</code> folder. Uploaded files can then be selected on any form that asks for a file path.</p>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>System Name</label>
+            <input type="text" name="system" required list="systems-list" placeholder="e.g. web-app-prod">
+            <datalist id="systems-list">
+                {% for s in systems %}<option value="{{ s.name }}">{% endfor %}
+            </datalist>
+        </div>
+        <div class="form-group">
+            <label>Files</label>
+            <div id="dropzone" style="border:2px dashed var(--border); border-radius:6px; padding:1.5rem; text-align:center; color:var(--text-dim); cursor:pointer; transition:border-color 0.15s ease, background 0.15s ease;">
+                <div id="dropzone-text">Drag &amp; drop files here, or click to browse</div>
+                <input type="file" name="files" id="file-input" multiple required data-manual-dz style="display:none;">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-success">Upload</button>
+    </form>
+</div>
+<script>
+(function () {
+    var zone = document.getElementById('dropzone');
+    var input = document.getElementById('file-input');
+    var text = document.getElementById('dropzone-text');
+    zone.addEventListener('click', function () { input.click(); });
+    zone.addEventListener('dragover', function (e) { e.preventDefault(); zone.style.borderColor = 'var(--olive-bright)'; zone.style.background = 'rgba(157,179,90,0.08)'; });
+    zone.addEventListener('dragleave', function () { zone.style.borderColor = 'var(--border)'; zone.style.background = ''; });
+    zone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        zone.style.borderColor = 'var(--border)'; zone.style.background = '';
+        if (e.dataTransfer.files.length) {
+            input.files = e.dataTransfer.files;
+            text.textContent = e.dataTransfer.files.length + ' file(s) selected: ' +
+                Array.from(e.dataTransfer.files).map(function (f) { return f.name; }).join(', ');
+        }
+    });
+    input.addEventListener('change', function () {
+        if (input.files.length) {
+            text.textContent = input.files.length + ' file(s) selected: ' +
+                Array.from(input.files).map(function (f) { return f.name; }).join(', ');
+        }
+    });
+})();
+</script>
+{% endblock %}

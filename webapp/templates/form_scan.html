@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-categorize">Categorize</span>Automated Type Scan</h2>
+<a href="{{ url_for('categorize') }}" class="btn btn-secondary btn-sm">Back to Categorize</a>
+
+<form method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-group">
+        <label>Path to Scan — upload a file or enter a path</label>
+        <input type="file" name="upload_file">
+        <input type="text" name="scan_path" placeholder="or path on this machine, e.g. webapp/samples/scan_target" style="margin-top:0.4rem;">
+    </div>
+    <button type="submit" class="btn btn-success">Scan Files</button>
+</form>
+{% endblock %}

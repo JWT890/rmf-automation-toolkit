@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2><span class="step-badge step-monitor">Monitor</span>Continuous Monitoring</h2>
+<a href="{{ url_for('monitor') }}" class="btn btn-secondary btn-sm">Back to Monitor</a>
+
+<form method="POST">
+    <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="system" required placeholder="e.g. web-app-prod">
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label>Control ID (optional)</label>
+            <input type="text" name="control_id" placeholder="AC-6">
+        </div>
+        <div class="form-group">
+            <label>Check Type</label>
+            <select name="check_type">
+                <option value="">Run all checks</option>
+                <option value="account-review">Account Review (UID 0 accounts)</option>
+                <option value="patch-status">Patch Status (upgradable packages)</option>
+                <option value="disk-encryption">Disk Encryption Status</option>
+                <option value="log-monitoring">Log Monitoring (rsyslog)</option>
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Run Monitoring Check</button>
+</form>
+{% endblock %}

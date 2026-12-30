@@ -1,0 +1,38 @@
+# Teaching subset of NIST SP 800-53B Rev. 5.
+# Columns: control id, control name, lowest security baseline that selects it.
+# A Low control is also in Moderate and High. A Moderate control is also in High.
+# This is not a full baseline. The published low baseline is much larger.
+AC-1	Policy and Procedures	Low
+AC-2	Account Management	Low
+AC-3	Access Enforcement	Low
+AC-7	Unsuccessful Logon Attempts	Low
+AC-17	Remote Access	Low
+AT-2	Literacy Training and Awareness	Low
+AU-2	Event Logging	Low
+AU-6	Audit Record Review, Analysis, and Reporting	Low
+AU-12	Audit Record Generation	Low
+CA-2	Control Assessments	Low
+CA-7	Continuous Monitoring	Low
+CM-2	Baseline Configuration	Low
+CM-6	Configuration Settings	Low
+CM-7	Least Functionality	Low
+CM-8	System Component Inventory	Low
+CP-9	System Backup	Low
+IA-2	Identification and Authentication (Organizational Users)	Low
+IA-2(1)	Multi-Factor Authentication to Privileged Accounts	Low
+IA-5	Authenticator Management	Low
+IR-4	Incident Handling	Low
+IR-6	Incident Reporting	Low
+RA-3	Risk Assessment	Low
+RA-5	Vulnerability Monitoring and Scanning	Low
+SC-7	Boundary Protection	Low
+SC-13	Cryptographic Protection	Low
+SI-2	Flaw Remediation	Low
+SI-3	Malicious Code Protection	Low
+SI-4	System Monitoring	Low
+AC-4	Information Flow Enforcement	Moderate
+AC-6	Least Privilege	Moderate
+CM-3	Configuration Change Control	Moderate
+SC-8	Transmission Confidentiality and Integrity	Moderate
+SC-28	Protection of Information at Rest	Moderate
+SC-24	Fail in Known State	High
